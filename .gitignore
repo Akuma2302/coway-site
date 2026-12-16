@@ -1,0 +1,10 @@
+# backups and old drafts
+*.bak.*
+draft/
+# local / editor / OS files
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
