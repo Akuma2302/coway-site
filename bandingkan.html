@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandingkan Model Coway: Harga &amp; Ciri Sebelah-Menyebelah</title>
+<meta name="description" content="Bandingkan sehingga 3 model Coway: harga sewa, harga beli terus, ciri dan kesesuaian, sebelah-menyebelah.">
+<!--seo-->
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0d2128">
+<meta property="og:type" content="website"><meta property="og:locale" content="ms_MY"><meta property="og:site_name" content="Coway Health Planner">
+<meta property="og:title" content="Bandingkan Model Coway: Harga &amp; Ciri Sebelah-Menyebelah"><meta property="og:description" content="Bandingkan sehingga 3 model Coway: harga sewa, harga beli terus, ciri dan kesesuaian, sebelah-menyebelah."><meta property="og:url" content="https://www.domain-anda.com/bandingkan.html"><meta property="og:image" content="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1200&h=630&q=75&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Utama", "item": "https://www.domain-anda.com/"}, {"@type": "ListItem", "position": 2, "name": "Bandingkan", "item": "https://www.domain-anda.com/bandingkan.html"}]}</script>
+<!--/seo-->
+<link rel="stylesheet" href="assets/style.css">
+</head><body data-nav="none">
+<div class="phero"><div class="wrap">
+  <div class="eyebrow">Sehingga 3 model</div>
+  <h1>Bandingkan model <em>Coway</em></h1><p class="lead">Lihat perbezaan harga dan ciri sebelah-menyebelah.</p>
+</div></div>
+<section><div class="wrap"><div id="cmp"></div></div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  const L = cmpList(), el = document.getElementById("cmp");
+  if (L.length < 2) {
+    el.innerHTML = `<div class="empty"><h2 class="h2" style="font-size:24px">Pilih sekurang-kurangnya 2 model</h2><p style="margin-bottom:18px">Tandakan "Bandingkan" pada kad produk untuk menambah model ke sini.</p><div class="row" style="justify-content:center"><a class="btn btn-blue" href="penapis-air.html">Penapis Air</a><a class="btn btn-line" href="penapis-udara.html">Penapis Udara</a></div></div>`;
+    return;
+  }
+  const rm = v => typeof v === "number" ? "RM" + v.toLocaleString("en-MY") : "Tanya";
+  const low = Math.min(...L.map(p => p.from || 1e9));
+  const row = (label, f) => `<tr><th>${label}</th>${L.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
+  el.innerHTML = `<div class="scroll-x"><table class="cmp-table">
+    <tr class="top"><th style="background:none"></th>${L.map(p=>`<td><div class="pic">${productArt(p,null,140)}</div><h3>${p.name}</h3><div class="code" style="color:var(--muted);font-size:13px">${p.code}</div><button class="btn btn-line btn-sm" style="margin-top:10px" onclick="cmpRemove('${p.slug}');location.reload()">Buang</button></td>`).join("")}</tr>
+    ${row("Sewa dari", p => p.from ? `<span class="${p.from===low?"best":""}"><b>${rm(p.from)}</b>/bulan${p.from===low?" · paling rendah":""}</span>` : "Tanya")}
+    ${row("Beli terus", p => rm(p.outright))}
+    ${row("Jenis", p => p.type)}
+    ${row("Ciri utama", p => p.tags.join(" · "))}
+    ${row("Warna", p => p.colors.map(c=>`<i title="${c[0]}" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c[1]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);margin-right:4px"></i>`).join(""))}
+    ${row("Sesuai untuk", p => p.suits.join(", "))}
+    ${row("Spesifikasi", p => p.specs.map(s=>`<div><span style="color:var(--muted)">${s[0]}:</span> ${s[1]}</div>`).join(""))}
+    ${row("", p => `<div style="display:grid;gap:8px"><a class="btn btn-wa btn-sm" href="${waLink("Hi, saya sedang bandingkan Coway "+L.map(x=>x.name).join(", ")+". Boleh bantu saya pilih? Saya cenderung pada "+p.name+".")}">${ICONS.wa}Tanya ${p.name}</a><a class="btn btn-line btn-sm" href="produk-${p.slug}.html">Lihat pakej</a></div>`)}
+  </table></div>`;
+})();
+</script>
+</body></html>
