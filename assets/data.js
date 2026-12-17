@@ -33,7 +33,7 @@ window.PRODUCTS = [
     features:[["6 tahap suhu","Dari susu bayi hingga kopi."],["Kapasiti besar","Untuk keluarga besar."],["Reka bentuk moden","Kemas di mana-mana dapur."]],
     suits:["Keluarga besar","Rumah teres"] },
   { slug:"dazzie", img:"img/dazzie.webp", cat:"air", name:"Dazzie", code:"CHP-1201N", type:"Atas meja",
-    colors:[["White","#f1f1ee"],["Gray","#c9ced6"],["Green","#cbe8d5"],["Pink","#f4c6cc"],["Blue","#cde0f5"]], cimg:{"#f1f1ee":"img/dazzie-white.webp","#cbe8d5":"img/dazzie-green.webp","#f4c6cc":"img/dazzie-pink.webp","#cde0f5":"img/dazzie-blue.webp"},
+    colors:[["White","#f1f1ee"],["Green","#cbe8d5"],["Pink","#f4c6cc"],["Blue","#cde0f5"]], cimg:{"#f1f1ee":"img/dazzie-white.webp","#cbe8d5":"img/dazzie-green.webp","#f4c6cc":"img/dazzie-pink.webp","#cde0f5":"img/dazzie-blue.webp"},
     tagline:"Tanpa tangki, saiz paling kecil, gaya maksimum.", tags:["Tanpa tangki","4 suhu panas"], from:79, outright:4590,
     specs:[["Jenis","Tanpa tangki (tankless)"],["Suhu panas","98 / 85 / 70 / 45°C"]],
     features:[["Tanpa tangki","Air terus ditapis setiap kali."],["Saiz kecil","Untuk dapur sempit."],["5 warna","Padan dengan dekorasi."]], suits:["Dapur kecil","Pasangan muda"] },
@@ -65,15 +65,15 @@ window.PRODUCTS = [
   // ---------- AIR PURIFIER ----------
   { slug:"studio", cat:"udara", name:"Studio", code:"AP-1924A", type:"Penapis udara", colors:[["White","#f1f1ee"]],
     tagline:"Pertahanan 3 lapisan untuk bilik sehingga 818 kaki persegi.", tags:["818 kps","3 lapisan"], from:49, specs:[["Liputan","Sehingga 818 kaki persegi"]], features:[["Triple Defense","Tapis habuk, bau dan jerebu."]], suits:["Bilik tidur"] },
-  { slug:"suite", cat:"udara", name:"Suite", code:"AP-2025", type:"Penapis udara", colors:[["White","#f1f1ee"]],
+  { slug:"suite", img:"img/suite.webp", cover:true, cat:"udara", name:"Suite", code:"AP-2025", type:"Penapis udara", colors:[["White","#f1f1ee"]],
     tagline:"Untuk ruang tamu sehingga 990 kaki persegi.", tags:["990 kps","3 lapisan"], from:60, specs:[["Liputan","Sehingga 990 kaki persegi"]], features:[["Liputan luas","Sesuai ruang tamu."]], suits:["Ruang tamu"] },
   { slug:"storm-2", img:"img/storm-2.webp", cat:"udara", name:"Storm II", code:"AP-1523D", type:"Penapis udara", colors:[["White","#f1f1ee"]],
     tagline:"Penapis udara generasi baharu dengan 4 lapisan penapis.", tags:["4 lapisan"], from:55, outright:3190, specs:[["Penapis","4 lapisan"]], features:[["4 lapisan","Termasuk HEPA."]], suits:["Bilik","Pejabat kecil"] },
   { slug:"lombok-3", img:"img/lombok-3.webp", cat:"udara", name:"Lombok III", code:"AP-1520C", type:"Penapis udara", hot:true, colors:[["White","#f1f1ee"]],
     tagline:"6 lapisan penapisan dengan RBD Plasma & ioniser.", tags:["6 lapisan","Ioniser"], from:60, outright:3490, specs:[["Penapis","6 lapisan, RBD Plasma + ioniser"]], features:[["Plasma & ioniser","Lebih dari sekadar menapis."]], suits:["Keluarga","Pesakit alahan"] },
-  { slug:"noble-2", cat:"udara", name:"Noble II", code:"AP-2023K", type:"Penapis udara", colors:[["White","#f1f1ee"]],
+  { slug:"noble-2", img:"img/noble-2.webp", cover:true, cat:"udara", name:"Noble II", code:"AP-2023K", type:"Penapis udara", colors:[["White","#f1f1ee"]],
     tagline:"Reka bentuk premium untuk ruang besar.", tags:["Premium"], from:95, specs:[["Kategori","Premium"]], features:[["Premium","Senyap dan elegan."]], suits:["Ruang besar"] },
-  { slug:"atrium", cat:"udara", name:"Atrium", code:"AP-3525I", type:"Penapis udara", colors:[["White","#f1f1ee"],["Gray","#c9ced6"]],
+  { slug:"atrium", img:"img/atrium.webp", cover:true, cat:"udara", name:"Atrium", code:"AP-3525I", type:"Penapis udara", colors:[["White","#f1f1ee"],["Gray","#c9ced6"]],
     tagline:"Untuk ruang terbuka yang luas.", tags:["Ruang besar"], from:null, outright:4800, specs:[["Kategori","Ruang besar"]], features:[["Kuasa tinggi","Untuk ruang luas."]], suits:["Ruang terbuka"] },
 
   // ---------- OTHERS ----------

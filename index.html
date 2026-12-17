@@ -143,6 +143,7 @@
 <script>
 const pick = ["neon","neo-plus","villaem-3","core-plus","ais","lombok-3","storm-2","prime-lite","berex-mine"].map(s=>PRODUCTS.find(p=>p.slug===s)).filter(Boolean);
 document.getElementById("track").innerHTML = pick.map(card).join("");
+document.querySelectorAll("#track img").forEach(i => i.loading = "eager");   // load strip photos up front so they never pop in mid-slide
 const n = PRODUCTS.find(p=>p.slug==="neon"), art = document.getElementById("spotArt");
 art.innerHTML = productArt(n,n.colors[0][1],520);
 document.getElementById("spotSw").innerHTML = n.colors.map((c,i)=>`<div class="sw ${i?"":"on"}" title="${c[0]}" data-c="${c[0]}" data-h="${c[1]}" style="background:${c[1]}"></div>`).join("");
