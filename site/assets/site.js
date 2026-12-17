@@ -27,7 +27,10 @@ window.ICONS = I;
 let UID = 0;
 function art(p, color, h){
   h = h || 150;
-  if (p.img && !color) return `<img src="${p.img}" alt="Coway ${p.name}" style="height:${h}px;width:auto;max-width:100%;object-fit:contain" loading="lazy">`;
+  // real photo: per-colour photo (p.cimg, keyed by swatch hex) first, then the main photo
+  // a colour with no photo of its own falls back to the drawing, so the picture always matches the swatch
+  const src = (color && p.cimg) ? p.cimg[color] : p.img;
+  if (src) return `<img src="${src}" alt="Coway ${p.name}" style="height:${h}px;width:auto;max-width:100%;object-fit:contain" loading="lazy">`;
   const c = color || (p.colors && p.colors[0][1]) || "#e8edf3";
   const u = "a" + (++UID), t = p.type;
   const defs = `<defs>
@@ -250,7 +253,7 @@ window.renderProduct = () => {
 
   document.getElementById("pd").innerHTML = `
   <div class="gallery-wrap">
-    <div class="gallery" id="gal">${art(p, null, 300)}</div>
+    <div class="gallery" id="gal">${art(p, p.colors[0][1], 300)}</div>
     <div class="thumbs">${thumbs.map((t,i)=>`<button class="thumb ${i?"":"on"}" data-i="${i}" aria-label="Gambar ${i+1}">${t.html}</button>`).join("")}</div>
   </div>
   <div>
