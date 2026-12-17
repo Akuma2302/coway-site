@@ -23,89 +23,15 @@ const I = {
 };
 window.ICONS = I;
 
-/* ---------- product renders (SVG, soft-lit) ---------- */
-let UID = 0;
+/* ---------- product pictures (real photos only) ---------- */
 function art(p, color, h){
   h = h || 150;
-  // real photo: per-colour photo (p.cimg, keyed by swatch hex) first, then the main photo
-  // a colour with no photo of its own falls back to the drawing, so the picture always matches the swatch
-  const src = (color && p.cimg) ? p.cimg[color] : p.img;
+  // real photos only: per-colour photo (p.cimg, keyed by swatch hex), else the main photo.
+  // p.cover = a lifestyle photo that fills its box. No photo at all = the model name, never a drawing.
+  const src = (color && p.cimg && p.cimg[color]) || p.img;
+  if (src && p.cover) return `<img class="cover" src="${src}" alt="Coway ${p.name}" loading="lazy">`;
   if (src) return `<img src="${src}" alt="Coway ${p.name}" style="height:${h}px;width:auto;max-width:100%;object-fit:contain" loading="lazy">`;
-  const c = color || (p.colors && p.colors[0][1]) || "#e8edf3";
-  const u = "a" + (++UID), t = p.type;
-  const defs = `<defs>
-    <linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
-    <linearGradient id="${u}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
-    <linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3438"/><stop offset=".5" stop-color="#121719"/><stop offset="1" stop-color="#1d2427"/></linearGradient>
-    <linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ec" stop-opacity=".95"/><stop offset="1" stop-color="#bfe9ec" stop-opacity="0"/></linearGradient>
-    <radialGradient id="${u}d" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a5d64"/><stop offset=".6" stop-color="#162125"/><stop offset="1" stop-color="#0b1113"/></radialGradient>
-    <filter id="${u}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="${u}l" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.6"/></filter>
-    <pattern id="${u}p" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.25" fill="#000" fill-opacity=".16"/></pattern>
-  </defs>`;
-  const shadow = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.11}" fill="#000" opacity=".22" filter="url(#${u}b)"/>`;
-  const shade = (x,y,w,hh,r) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="url(#${u}s)"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="url(#${u}v)"/>`;
-  const svg = (vb, inner, scale) => `<svg height="${Math.round(h*(scale||1))}" viewBox="${vb}" role="img" aria-label="Coway ${p.name}">${defs}${inner}</svg>`;
-  const leds = (x,y,w) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="10" fill="url(#${u}g)"/><rect x="${x+2}" y="${y+2}" width="${w-4}" height="14" rx="7" fill="#fff" opacity=".06"/>
-    <circle cx="${x+w*.25}" cy="${y+18}" r="3.4" fill="#8fe3e6" filter="url(#${u}l)"/><circle cx="${x+w*.25}" cy="${y+18}" r="2.2" fill="#d9fbfc"/>
-    <circle cx="${x+w*.5}" cy="${y+18}" r="3.4" fill="#ff7a66" filter="url(#${u}l)"/><circle cx="${x+w*.5}" cy="${y+18}" r="2.2" fill="#ffd2c9"/>
-    <circle cx="${x+w*.75}" cy="${y+18}" r="2.2" fill="#e9eef0" opacity=".8"/>
-    <rect x="${x+w*.18}" y="${y+28}" width="${w*.14}" height="2" rx="1" fill="#fff" opacity=".35"/><rect x="${x+w*.43}" y="${y+28}" width="${w*.14}" height="2" rx="1" fill="#fff" opacity=".35"/><rect x="${x+w*.68}" y="${y+28}" width="${w*.14}" height="2" rx="1" fill="#fff" opacity=".35"/>`;
-  const tap = (cx, y, len) => `<rect x="${cx-26}" y="${y-6}" width="52" height="${len+34}" rx="14" fill="#000" opacity=".07"/>
-    <rect x="${cx-9}" y="${y}" width="18" height="15" rx="5" fill="#252b2e"/><rect x="${cx-5}" y="${y+12}" width="10" height="5" rx="2" fill="#3a4246"/>
-    <rect x="${cx-1.6}" y="${y+17}" width="3.2" height="${len}" rx="1.6" fill="url(#${u}w)"/>`;
-  const tray = (cx, y, w) => `<rect x="${cx-w/2}" y="${y}" width="${w}" height="13" rx="6.5" fill="#262c2f"/>${[...Array(7)].map((_,i)=>`<rect x="${cx-w/2+10+i*(w-20)/7}" y="${y+4}" width="${(w-20)/7-4}" height="5" rx="2.5" fill="#3d4549"/>`).join("")}`;
-
-  if (p.cat === "udara") return svg("0 0 200 360", `${shadow(100,346,66)}
-    <rect x="42" y="14" width="116" height="326" rx="44" fill="${c}"/>${shade(42,14,116,326,44)}
-    <rect x="58" y="28" width="84" height="44" rx="18" fill="url(#${u}g)"/>${[...Array(6)].map((_,i)=>`<rect x="66" y="${35+i*5.6}" width="68" height="2" rx="1" fill="#fff" opacity=".08"/>`).join("")}
-    <circle cx="100" cy="112" r="15" fill="none" stroke="#8fe3e6" stroke-width="3" filter="url(#${u}l)"/><circle cx="100" cy="112" r="15" fill="none" stroke="#d9fbfc" stroke-width="1.4"/>
-    <rect x="62" y="150" width="76" height="170" rx="26" fill="url(#${u}p)"/>
-    <rect x="44" y="40" width="3" height="270" rx="1.5" fill="#fff" opacity=".4"/>`, 1);
-  if (t === "Tilam") return svg("0 0 320 190", `${shadow(160,170,150)}
-    <path d="M44 52 H276 L306 98 H14 Z" fill="${c}"/><path d="M44 52 H276 L306 98 H14 Z" fill="#fff" opacity=".35"/>
-    ${[...Array(5)].map((_,i)=>`<path d="M${70+i*45} 56 L${50+i*55} 94" stroke="#000" stroke-opacity=".07" stroke-width="1.5"/>`).join("")}
-    <path d="M30 70 H290" stroke="#000" stroke-opacity=".05" stroke-width="1.5"/>
-    <rect x="14" y="98" width="292" height="58" rx="6" fill="${c}"/><rect x="14" y="98" width="292" height="58" rx="6" fill="url(#${u}v)"/>
-    <rect x="14" y="98" width="292" height="5" fill="#fff" opacity=".5"/><rect x="14" y="148" width="292" height="3" fill="#000" opacity=".08"/>
-    <rect x="22" y="156" width="10" height="12" rx="2" fill="#3a3f42"/><rect x="288" y="156" width="10" height="12" rx="2" fill="#3a3f42"/>`, .62);
-  if (t === "Kerusi urut") return svg("0 0 240 300", `${shadow(120,286,100)}
-    <path d="M70 20 Q70 6 86 6 H150 Q168 6 168 22 L176 150 H62 Z" fill="${c}"/><path d="M70 20 Q70 6 86 6 H150 Q168 6 168 22 L176 150 H62 Z" fill="url(#${u}s)"/>
-    <rect x="88" y="24" width="62" height="96" rx="20" fill="#000" opacity=".08"/>
-    <rect x="34" y="126" width="172" height="46" rx="20" fill="${c}"/><rect x="34" y="126" width="172" height="46" rx="20" fill="url(#${u}v)"/>
-    <rect x="22" y="104" width="40" height="80" rx="18" fill="${c}"/><rect x="22" y="104" width="40" height="80" rx="18" fill="url(#${u}s)"/>
-    <rect x="178" y="104" width="40" height="80" rx="18" fill="${c}"/><rect x="178" y="104" width="40" height="80" rx="18" fill="url(#${u}s)"/>
-    <path d="M80 172 L64 272 H108 L120 172 Z" fill="${c}"/><path d="M80 172 L64 272 H108 L120 172 Z" fill="#000" opacity=".12"/>
-    <rect x="190" y="118" width="16" height="10" rx="3" fill="url(#${u}g)"/>`, 1);
-  if (t === "Aircond") return svg("0 0 320 130", `${shadow(160,120,140)}
-    <rect x="10" y="14" width="300" height="84" rx="24" fill="${c}"/>${shade(10,14,300,84,24)}
-    <rect x="34" y="78" width="252" height="10" rx="5" fill="#262c2f" opacity=".85"/>${[...Array(12)].map((_,i)=>`<rect x="${44+i*20}" y="80" width="2" height="6" fill="#fff" opacity=".12"/>`).join("")}
-    <circle cx="276" cy="36" r="3" fill="#8fe3e6" filter="url(#${u}l)"/><circle cx="276" cy="36" r="1.8" fill="#d9fbfc"/>`, .45);
-  if (t === "Mesin basuh") return svg("0 0 200 270", `${shadow(100,258,86)}
-    <rect x="18" y="8" width="164" height="244" rx="16" fill="${c}"/>${shade(18,8,164,244,16)}
-    <rect x="30" y="20" width="140" height="30" rx="10" fill="url(#${u}g)"/><circle cx="148" cy="35" r="8" fill="#3a4246"/><circle cx="148" cy="35" r="3" fill="#8fe3e6"/>
-    <circle cx="100" cy="146" r="66" fill="#dfe3e5"/><circle cx="100" cy="146" r="66" fill="url(#${u}s)"/>
-    <circle cx="100" cy="146" r="52" fill="url(#${u}d)"/><path d="M66 120 A44 44 0 0 1 110 104" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`, 1);
-  if (t === "Penapis luar") return svg("0 0 160 320", `${shadow(80,306,58)}
-    <rect x="0" y="40" width="160" height="16" rx="6" fill="#9aa6ad"/><rect x="0" y="40" width="160" height="16" rx="6" fill="url(#${u}v)"/>
-    <rect x="26" y="22" width="108" height="42" rx="10" fill="#2a3135"/><rect x="26" y="22" width="108" height="14" rx="7" fill="#fff" opacity=".08"/>
-    <rect x="34" y="64" width="92" height="236" rx="40" fill="${c}"/>${shade(34,64,92,236,40)}
-    <rect x="34" y="118" width="92" height="3" fill="#000" opacity=".06"/>`, 1);
-  if (t === "Bidet") return svg("0 0 260 200", `${shadow(130,186,110)}
-    <rect x="62" y="10" width="136" height="60" rx="26" fill="${c}"/><rect x="62" y="10" width="136" height="60" rx="26" fill="url(#${u}v)"/>
-    <ellipse cx="130" cy="114" rx="104" ry="68" fill="${c}"/><ellipse cx="130" cy="114" rx="104" ry="68" fill="url(#${u}s)"/>
-    <ellipse cx="130" cy="120" rx="64" ry="40" fill="#cfd5d8"/><ellipse cx="130" cy="122" rx="56" ry="33" fill="#e8edef"/>
-    <rect x="214" y="70" width="34" height="56" rx="12" fill="url(#${u}g)"/><circle cx="231" cy="88" r="3" fill="#8fe3e6"/>`, .8);
-  if (t === "Berdiri") return svg("0 0 200 440", `${shadow(100,428,74)}
-    <rect x="40" y="10" width="120" height="410" rx="22" fill="${c}"/>${shade(40,10,120,410,22)}
-    ${leds(54,26,92)}${tap(100,104,96)}${tray(100,232,96)}
-    <rect x="52" y="270" width="96" height="1.5" fill="#000" opacity=".08"/><rect x="138" y="300" width="4" height="40" rx="2" fill="#000" opacity=".12"/>
-    ${[...Array(4)].map((_,i)=>`<rect x="72" y="${388+i*6}" width="56" height="2" rx="1" fill="#000" opacity=".1"/>`).join("")}
-    <rect x="42" y="24" width="3" height="380" rx="1.5" fill="#fff" opacity=".45"/>`, 1);
-  return svg("0 0 200 330", `${shadow(100,316,74)}
-    <rect x="38" y="12" width="124" height="296" rx="24" fill="${c}"/>${shade(38,12,124,296,24)}
-    ${leds(52,28,96)}${tap(100,110,104)}${tray(100,248,100)}
-    <rect x="40" y="26" width="3" height="268" rx="1.5" fill="#fff" opacity=".45"/>`, 1);
+  return `<span class="noimg" style="--h:${h}px"><small>Coway</small>${p.name}</span>`;
 }
 window.productArt = art;
 
@@ -420,7 +346,18 @@ document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 /* horizontal pinned section */
 const hs = document.querySelector(".hs"), track = hs && hs.querySelector(".hs-track"), bar = hs && hs.querySelector(".hs-progress i");
 const hsOn = () => hs && matchMedia("(min-width:801px) and (min-height:621px)").matches && !RM;
-function sizeHS(){ if (!hs) return; if (hsOn()) hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + "px"; else { hs.style.height = ""; track.style.transform = ""; } }
+let hsW = 0, hsCur = 0, hsTo = 0, hsRun = false;   // track travel (cached), eased position, target position
+function sizeHS(){ if (!hs) return; if (hsOn()) { hsW = track.scrollWidth - innerWidth; hs.style.height = (hsW + innerHeight) + "px"; } else { hs.style.height = ""; track.style.transform = ""; } }
+/* glide the track toward the scroll target so wheel notches feel like one smooth motion */
+let hsT = 0;
+function hsGlide(now){
+  const dt = Math.min(64, hsT ? now - hsT : 16); hsT = now;
+  hsCur += (hsTo - hsCur) * (1 - Math.exp(-dt / 160));   // time-based: same feel on 60Hz and 120Hz screens
+  if (Math.abs(hsTo - hsCur) * hsW < .3) hsCur = hsTo;
+  track.style.transform = `translate3d(${(-hsCur * hsW).toFixed(2)}px,0,0)`;
+  if (bar) bar.style.transform = `scaleX(${hsCur.toFixed(4)})`;
+  hsRun = hsCur !== hsTo; if (hsRun) requestAnimationFrame(hsGlide); else hsT = 0;
+}
 addEventListener("resize", sizeHS); addEventListener("load", sizeHS); setTimeout(sizeHS, 300);
 
 /* one scroll loop */
@@ -441,7 +378,7 @@ function frame(){
   if (heroMedia && y < vh * 1.2) { heroMedia.style.transform = `translate3d(0,${y * .35}px,0)`; heroWrap.style.opacity = Math.max(0, 1 - y / (vh * .7)); heroWrap.style.transform = `translate3d(0,${y * .15}px,0)`; }
   pImgs.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const s = parseFloat(img.dataset.parallax || .12); img.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -s).toFixed(1) + "px"); });
   litWords.forEach(w => w.classList.toggle("on", w.getBoundingClientRect().top < vh * .72));
-  if (hsOn()) { const r = hs.getBoundingClientRect(), max = hs.offsetHeight - vh, k = Math.min(1, Math.max(0, -r.top / max)); track.style.transform = `translate3d(${-k * (track.scrollWidth - innerWidth)}px,0,0)`; if (bar) bar.style.width = (k * 100) + "%"; }
+  if (hsOn()) { const r = hs.getBoundingClientRect(), max = hs.offsetHeight - vh; hsTo = Math.min(1, Math.max(0, -r.top / max)); if (!hsRun) { hsRun = true; requestAnimationFrame(hsGlide); } }
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
 frame();

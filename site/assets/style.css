@@ -635,3 +635,18 @@ body.leaving main,body.leaving section,body.leaving .phero,body.leaving .hero{op
 @media(max-width:600px){.fab{font-size:0;gap:0;padding:17px;right:16px;bottom:16px}.fab .ico{width:24px;height:24px}}
 .hero h1 .kicker{display:block;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;margin-bottom:18px;color:rgba(255,255,255,.85)}
 .hero h1 .kicker .w{margin-right:.3em}
+
+/* smoother sideways strip: progress bar scales instead of resizing, photos fade in, softer card stagger */
+.hs-progress i{width:100%!important;transform:scaleX(0);transform-origin:left;will-change:transform}
+.hs-track{backface-visibility:hidden;transform:translate3d(0,0,0)}
+.hs-track .card.rv{transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hs-track .card.rv.in{transform:none}
+.card .pic img{backface-visibility:hidden}
+
+/* lifestyle photos fill their box; models with no photo show their name instead of a drawing */
+img.cover{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;border-radius:inherit}
+.card .pic img.cover{transform:none}
+.card:hover .pic img.cover{transform:scale(1.04)}
+.gallery,.round .circle,.thumbs>*{position:relative;overflow:hidden}
+.noimg{display:grid;place-items:center;align-content:center;gap:6px;min-height:min(var(--h),100%);padding:12px;text-align:center;font-family:var(--serif);font-size:clamp(14px,calc(var(--h)*.12),40px);line-height:1.05;color:var(--ink)}
+.noimg small{font-family:var(--sans);font-size:max(9px,calc(var(--h)*.035));letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
