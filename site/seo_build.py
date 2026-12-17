@@ -8,6 +8,7 @@ What it does
      (Open Graph / Twitter), font preloading and structured data (JSON-LD).
   3. Builds one static page per product: produk-<slug>.html (real URL + content Google can read).
   4. Writes sitemap.xml and robots.txt.
+  5. Adds a version (?v=...) to CSS/JS links so phones never keep an old copy.
 """
 import io, json, re, subprocess, html, datetime, pathlib
 
@@ -175,7 +176,7 @@ def apply_head(s, title, desc, block):
     s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', s, count=1)
     s = re.sub(r"\n?<!--seo-->.*?<!--/seo-->", "", s, flags=re.S)
-    return s.replace('<link rel="stylesheet" href="assets/style.css">', block + '\n<link rel="stylesheet" href="assets/style.css">', 1)
+    return re.sub(r'<link rel="stylesheet" href="assets/style\.css(\?v=[0-9a-f]+)?">', lambda m: block + "\n" + m.group(0), s, count=1)
 
 def main():
     S, P = load_data()
@@ -239,7 +240,18 @@ def main():
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /assets/*.bak.*\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    stamp_assets()
     print(f"OK: {len(PAGES)} pages updated, {len(P)} product pages, {len(urls)} URLs in sitemap")
+
+def stamp_assets():
+    """Add ?v=<content hash> to the CSS/JS links in every page, so phones fetch new files after each update."""
+    import hashlib
+    for name in ("style.css", "site.js", "data.js"):
+        v = hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+        for page in ROOT.glob("*.html"):
+            s = page.read_text(encoding="utf-8")
+            n = re.sub(rf'assets/{re.escape(name)}(\?v=[0-9a-f]+)?"', f'assets/{name}?v={v}"', s)
+            if n != s: page.write_text(n, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
