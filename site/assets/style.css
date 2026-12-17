@@ -664,3 +664,9 @@ img.cover{position:absolute;inset:0;width:100%!important;height:100%!important;m
   .tile.art .tile-svg{inset:7% 0 48% 0}
   .tile.art .tile-svg img{max-width:48%}
 }
+
+/* phones: product strip moves sideways only; vertical swipes scroll the page, never the strip */
+@media(max-width:800px),(max-height:620px){
+  .hs-track{overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y;padding-top:4px;padding-bottom:4px}
+  .hs-track .card.rv,.hs-track .card.rv.in{transform:none}
+}
