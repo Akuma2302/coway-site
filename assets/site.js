@@ -369,8 +369,6 @@ function frame(){
   const y = scrollY, vh = innerHeight;
   if (hdr && !body.classList.contains("menu-open")) {
     hdr.classList.toggle("scrolled", y > 40);
-    hdr.classList.toggle("hide", y > 500 && y > lastY + 2);
-    if (y < lastY - 2) hdr.classList.remove("hide");
   }
   if (fab) fab.classList.toggle("show", y > (document.querySelector(".hero") ? vh * .7 : 240));
   lastY = y;
@@ -392,7 +390,7 @@ if (FINE && !RM) {
   (function loop(){ cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); })();
   document.addEventListener("mouseover", e => cur.classList.toggle("big", !!e.target.closest("a,button,.card,.tile,summary,label")));
   document.addEventListener("mousemove", e => {
-    const b = e.target.closest(".btn:not(.fab)"); document.querySelectorAll(".btn.mag").forEach(x => { if (x !== b) { x.classList.remove("mag"); x.style.transform = ""; } });
+    const b = e.target.closest(".btn:not(.fab)"); if (b && b.closest(".hdr")) return;   // header buttons stay still document.querySelectorAll(".btn.mag").forEach(x => { if (x !== b) { x.classList.remove("mag"); x.style.transform = ""; } });
     if (!b) return; const r = b.getBoundingClientRect(); b.classList.add("mag");
     b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .32}px)`;
   });
