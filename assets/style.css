@@ -650,3 +650,17 @@ img.cover{position:absolute;inset:0;width:100%!important;height:100%!important;m
 .gallery,.round .circle,.thumbs>*{position:relative;overflow:hidden}
 .noimg{display:grid;place-items:center;align-content:center;gap:6px;min-height:min(var(--h),100%);padding:12px;text-align:center;font-family:var(--serif);font-size:clamp(14px,calc(var(--h)*.12),40px);line-height:1.05;color:var(--ink)}
 .noimg small{font-family:var(--sans);font-size:max(9px,calc(var(--h)*.035));letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* photos follow the same size rules the drawings had (inline heights are only a fallback) */
+.spot-art .float img{height:min(64vh,540px)!important;width:auto!important;max-width:100%}
+.tile.art .tile-svg{inset:6% 0 44% 0}
+.tile.art .tile-svg img{position:static;inset:auto;transform:none;height:100%!important;width:auto!important;max-width:60%;object-fit:contain}
+@media(max-width:900px){
+  .spot-art{min-height:0;padding:36px 0 8px}
+  .spot-art::before{width:min(80%,320px)}
+  .spot-art .float img{height:min(42vh,300px)!important}
+}
+@media(max-width:600px){
+  .tile.art .tile-svg{inset:7% 0 48% 0}
+  .tile.art .tile-svg img{max-width:48%}
+}
